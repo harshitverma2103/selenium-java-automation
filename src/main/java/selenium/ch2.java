@@ -9,6 +9,7 @@ public class ch2 {
 
     public static void main(String[] args) throws InterruptedException {
     WebDriver driver = new ChromeDriver();
+    driver.manage().window().maximize();
 
     driver.get("https://automationexercise.com/login");
     driver.findElement(By.name("email")).sendKeys("harshit@yopmail.com");
