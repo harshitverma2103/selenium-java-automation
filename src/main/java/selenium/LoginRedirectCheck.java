@@ -5,7 +5,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
 
-public class ch2 {
+public class LoginRedirectCheck {
 
     public static void main(String[] args) throws InterruptedException {
     WebDriver driver = new ChromeDriver();
