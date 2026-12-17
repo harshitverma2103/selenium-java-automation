@@ -20,12 +20,12 @@
     <!-- Dependencies -->
     <dependencies>
 
-        <!-- Selenium -->
-        <dependency>
-            <groupId>org.seleniumhq.selenium</groupId>
+       <!-- Source: https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
+    <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
-            <version>4.54.0</version>
-        </dependency>
+        <version>4.55.0</version>
+    </dependency>
 
         <!-- TestNG -->
         <dependency>
