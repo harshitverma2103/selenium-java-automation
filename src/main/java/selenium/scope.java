@@ -3,6 +3,7 @@ package selenium;
 import java.util.List;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
@@ -28,9 +29,9 @@ public class scope {
         // Click each link
 
         for(int i = 0; i < links.size(); i++){
-            links.get(i).click();
+            String openLink = Keys.chord(Keys.COMMAND, Keys.ENTER);
+            links.get(i).sendKeys(openLink);
             System.out.println(i);
-            driver.navigate().back();
         }
 
         driver.quit();
