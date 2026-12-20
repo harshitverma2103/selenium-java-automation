@@ -1,5 +1,7 @@
 package selenium;
 
+import java.util.List;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -15,6 +17,21 @@ public class scope {
         // Find count of all present in the footer
         WebElement footerDriver = driver.findElement(By.id("gf-BIG"));
         System.out.println(footerDriver.findElements(By.tagName("a")).size());
+
+        // Find links count of the first table of footer
+        WebElement footerTable = footerDriver.findElement(By.xpath("//table/tbody/tr/td[1]/ul"));
+        List<WebElement> links = footerTable.findElements(By.tagName("a"));
+
+        // Print count
+        System.out.println(links.size());
+
+        // Click each link
+
+        for(int i = 0; i < links.size(); i++){
+            links.get(i).click();
+            System.out.println(i);
+            driver.navigate().back();
+        }
 
         driver.quit();
     }
