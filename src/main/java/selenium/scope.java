@@ -1,6 +1,7 @@
 package selenium;
 
 import java.util.List;
+import java.util.Set;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -8,7 +9,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 public class scope {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         ChromeDriver driver = new ChromeDriver();
         driver.get("https://rahulshettyacademy.com/AutomationPractice/");
 
@@ -28,12 +29,21 @@ public class scope {
 
         // Click each link
 
-        for(int i = 0; i < links.size(); i++){
-            String openLink = Keys.chord(Keys.COMMAND, Keys.ENTER);
-            links.get(i).sendKeys(openLink);
-            System.out.println(i);
-        }
+        String originalTab = driver.getWindowHandle();
 
+        for (int i = 0; i < links.size(); i++) {
+            Set<String> oldTabs = driver.getWindowHandles();
+            links.get(i).sendKeys(Keys.chord(Keys.COMMAND, Keys.ENTER));
+            Thread.sleep(2000);
+            Set<String> newTabs = driver.getWindowHandles();
+            newTabs.removeAll(oldTabs);
+            for (String tab : newTabs) {
+                driver.switchTo().window(tab);
+                System.out.println("Title: " + driver.getTitle());
+                break;
+            }
+            driver.switchTo().window(originalTab);
+        }
         driver.quit();
     }
 }
